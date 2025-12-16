@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks</title>
+</head>
+<body>
+
+<h1>JavaScript Tasks</h1>
+
+<!-- ========================= -->
+<!-- Task 1 -->
+<!-- ========================= -->
+<h1>1. Create an array of employees</h1>
+<div id="task1"></div>
+
+<!-- ========================= -->
+<!-- Task 2 -->
+<!-- ========================= -->
+<h1>2. Fetch and display products from API</h1>
+<div id="task2"></div>
+
+<!-- ========================= -->
+<!-- Task 3 -->
+<!-- ========================= -->
+<h1>3. Sort an array of objects by age (Ascending)</h1>
+<div id="task3"></div>
+
+<!-- ========================= -->
+<!-- Task 4 -->
+<!-- ========================= -->
+<h1>4. Filter students with Grade 'A'</h1>
+<div id="task4"></div>
+
+<!-- task 5 -->
+ <h1>5. Find a Product by Name</h1>
+<div id="task5"></div>
+
+<!-- task 6 -->
+ <h1>6. Convert Array of Objects to Array of Names</h1>
+<div id="task6"></div>
+
+<!-- task 7 -->
+ <h1>7. Modify an Object Inside an Array</h1>
+<div id="task7"></div>
+
+<!-- task 8 -->
+ <h1>8. Count Objects Meeting a Condition</h1>
+<div id="task8"></div>
+<!-- task 9 -->
+ <h1>9. Dynamic Search Function</h1>
+
+<input type="text" id="searchInput" placeholder="Search by name...">
+<div id="searchResults"></div>
+
+<!-- task 10 -->
+ <h1>10. Group Objects by Property</h1>
+<div id="task10"></div>
+
+<!-- task 11 -->
+ <h1>11. Remove a Specific Object by Property</h1>
+<div id="task11"></div>
+<!-- task 12 -->
+ <h1>12. Add New Objects Dynamically to an Array</h1>
+
+<input type="text" id="nameInput" placeholder="Enter Name">
+<input type="number" id="ageInput" placeholder="Enter Age">
+<input type="text" id="positionInput" placeholder="Enter Position">
+<button id="addBtn">Add Employee</button>
+
+<div id="task12"></div>
+<!-- task 13 -->
+ <h1>13. Merge Two Arrays of Objects</h1>
+<div id="task13"></div>
+
+<!-- task 14 -->
+ <h1>14. Clone an Array of Objects Without Affecting the Original</h1>
+<div id="task14"></div>
+<!-- task 15 -->
+ <h1>15. Calculate Total Stock in Inventory</h1>
+<div id="task15"></div>
+
+<script>
+    // =========================
+    // Task 1: Employee Array
+    // =========================
+    let employees = [
+        { Name: "Hemasutha", Age: 25, Position: "Software Developer" },
+        { Name: "Harini", Age: 20, Position: "Java Developer" },
+        { Name: "Geetha", Age: 29, Position: "UI/UX Developer" }
+    ];
+
+    let task1 = document.getElementById("task1");
+    for (let i = 0; i < employees.length; i++) {
+        task1.innerHTML +=
+            "Name: " + employees[i].Name + "<br>" +
+            "Age: " + employees[i].Age + "<br>" +
+            "Position: " + employees[i].Position + "<br><br>";
+    }
+
+    // =========================
+    // Task 2: Fetch Products
+    // =========================
+    async function fetchProducts() {
+        let response = await fetch("https://fakestoreapi.com/products");
+        let products = await response.json();
+
+        let task2 = document.getElementById("task2");
+        for (let i = 0; i < products.length; i++) {
+            task2.innerHTML +=
+                "Title: " + products[i].title + "<br>" +
+                "Price: $" + products[i].price + "<br><br>";
+        }
+    }
+    fetchProducts();
+
+    // =========================
+    // Task 3: Sort by Age
+    // =========================
+    let employee = [
+        { Name: "Hemasutha", Age: 25, Position: "Software Developer" },
+        { Name: "Harini", Age: 20, Position: "Java Developer" },
+        { Name: "Geetha", Age: 29, Position: "UI/UX Developer" }
+    ];
+
+    employee.sort(function(a, b) {
+        return a.Age - b.Age;
+    });
+
+    let task3 = document.getElementById("task3");
+    for (let i = 0; i < employee.length; i++) {
+        task3.innerHTML +=
+            "Name: " + employee[i].Name + "<br>" +
+            "Age: " + employee[i].Age + "<br>" +
+            "Position: " + employee[i].Position + "<br><br>";
+    }
+
+    // =========================
+    // Task 4: Filter Grade A
+    // =========================
+    let students = [
+        { Name: "Hemasutha", Grade: "A" },
+        { Name: "Harini", Grade: "B" },
+        { Name: "Geetha", Grade: "A" },
+        { Name: "Anu", Grade: "C" }
+    ];
+
+    let gradeAStudents = students.filter(function(student) {
+        return student.Grade === "A";
+    });
+
+    let task4 = document.getElementById("task4");
+    for (let i = 0; i < gradeAStudents.length; i++) {
+        task4.innerHTML +=
+            "Name: " + gradeAStudents[i].Name + "<br>" +
+            "Grade: " + gradeAStudents[i].Grade + "<br><br>";
+    }
+    // task 5
+     let products = [
+        { Name: "Laptop", Price: 50000 },
+        { Name: "Mobile", Price: 20000 },
+        { Name: "Headphones", Price: 3000 },
+        { Name: "Tablet", Price: 15000 }
+    ];
+
+    let productName = "Mobile"; // product to search
+
+    // Find product by name
+    let foundProduct = products.find(function(product) {
+        return product.Name === productName;
+    });
+
+    let task5 = document.getElementById("task5");
+
+    if (foundProduct) {
+        task5.innerHTML =
+            "Product Name: " + foundProduct.Name + "<br>" +
+            "Price: ₹" + foundProduct.Price;
+    } else {
+        task5.innerHTML = "Product not found";
+    }
+    // task 6
+    let Employee=[
+        {name:"Stella",Age:25,Position:"Software Trainee"},
+        {name:"malini",Age:20,Position:"java Trainee"},
+        {name:"butele",Age:29,Position:"Software Trainee"}
+];
+let names=Employee.map(function(emp){
+    return emp.name;
+});
+let task6 = document.getElementById("task6");
+    task6.innerHTML = "Array of Names: " + names.join(", ");
+
+    // task 7
+    let employees1 = [
+        { name: "Stella", Age: 25, Position: "Software Trainee" },
+        { name: "Malini", Age: 20, Position: "Java Trainee" },
+        { name: "Butele", Age: 29, Position: "Software Trainee" }
+    ];
+
+    // Update the Position of Malini
+    for (let i = 0; i < employees1.length; i++) {
+        if (employees1[i].name === "Malini") {
+            employees1[i].Position = "Java Developer"; // updated value
+        }
+    }
+
+    // Display updated array
+    let task7 = document.getElementById("task7");
+    for (let i = 0; i < employees1.length; i++) {
+        task7.innerHTML +=
+            "Name: " + employees1[i].name + "<br>" +
+            "Age: " + employees1[i].Age + "<br>" +
+            "Position: " + employees1[i].Position + "<br><br>";
+    }
+    // task 8
+     let student = [
+        { name: "Hemasutha", Grade: "A" },
+        { name: "Harini", Grade: "B" },
+        { name: "Geetha", Grade: "A" },
+        { name: "Anu", Grade: "C" },
+        { name: "Riya", Grade: "A" }
+    ];
+
+    // Count how many students have Grade A
+    let gradeACount = student.filter(function(student) {
+        return student.Grade === "A";
+    }).length;
+
+    // Display the count
+    let task8 = document.getElementById("task8");
+    task8.innerHTML = "Number of students with Grade A: " + gradeACount;
+    // task 9
+    let employees2 = [
+        { name: "Hemasutha", Age: 25, Position: "Software Developer" },
+        { name: "Harini", Age: 20, Position: "Java Developer" },
+        { name: "Geetha", Age: 29, Position: "UI/UX Developer" },
+        { name: "Anu", Age: 22, Position: "Frontend Developer" }
+    ];
+
+    let searchInput = document.getElementById("searchInput");
+    let searchResults = document.getElementById("searchResults");
+
+    // Function to perform search dynamically
+    searchInput.addEventListener("input", function() {
+        let query = this.value.toLowerCase();
+
+        // Filter employees whose name includes the query
+        let filtered = employees2.filter(function(emp) {
+            return emp.name.toLowerCase().includes(query);
+        });
+
+        // Display results
+        searchResults.innerHTML = ""; // clear previous results
+        if (filtered.length > 0) {
+            filtered.forEach(function(emp) {
+                searchResults.innerHTML +=
+                    "Name: " + emp.name + "<br>" +
+                    "Age: " + emp.Age + "<br>" +
+                    "Position: " + emp.Position + "<br><br>";
+            });
+        } else {
+            searchResults.innerHTML = "No results found";
+        }
+    });
+    // task 10
+    let employees3 = [
+        { name: "Hemasutha", Age: 25, Position: "Software Developer" },
+        { name: "Harini", Age: 20, Position: "Java Developer" },
+        { name: "Geetha", Age: 29, Position: "Software Developer" },
+        { name: "Anu", Age: 22, Position: "Java Developer" }
+    ];
+
+    // Group by Position
+    let grouped = employees3.reduce(function(acc, emp) {
+        let key = emp.Position;
+        if (!acc[key]) {
+            acc[key] = [];
+        }
+        acc[key].push(emp);
+        return acc;
+    }, {});
+
+    // Display grouped data
+    let task10 = document.getElementById("task10");
+    for (let position in grouped) {
+        task10.innerHTML += "<h3>" + position + "</h3>";
+        grouped[position].forEach(function(emp) {
+            task10.innerHTML +=
+                "Name: " + emp.name + "<br>" +
+                "Age: " + emp.Age + "<br><br>";
+        });
+    }
+    // task 11
+   // Task 11: Remove a Specific Object by Property
+let employeesTask11 = [
+    { name: "Hemasutha", Age: 25, Position: "Software Developer" },
+    { name: "Harini", Age: 20, Position: "Java Developer" },
+    { name: "Geetha", Age: 29, Position: "UI/UX Developer" }
+];
+
+// Remove the employee with name "Harini"
+let updatedEmployees = employeesTask11.filter(function(emp) {
+    return emp.name !== "Harini";
+});
+
+// Display the updated array
+let task11 = document.getElementById("task11");
+updatedEmployees.forEach(function(emp) {
+    task11.innerHTML += 
+        "Name: " + emp.name + "<br>" + 
+        "Age: " + emp.Age + "<br>" + 
+        "Position: " + emp.Position + "<br><br>";
+});
+// task 12
+let employees12 = [
+        { name: "Hemasutha", Age: 25, Position: "Software Developer" },
+        { name: "Harini", Age: 20, Position: "Java Developer" }
+    ];
+
+    let task12 = document.getElementById("task12");
+
+    // Function to display employees
+    function displayEmployees() {
+        task12.innerHTML = ""; // clear previous content
+        employees12.forEach(function(emp) {
+            task12.innerHTML +=
+                "Name: " + emp.name + "<br>" +
+                "Age: " + emp.Age + "<br>" +
+                "Position: " + emp.Position + "<br><br>";
+        });
+    }
+
+    // Display initial employees
+    displayEmployees();
+
+    // Add new employee dynamically
+    document.getElementById("addBtn").addEventListener("click", function() {
+        let name = document.getElementById("nameInput").value;
+        let age = parseInt(document.getElementById("ageInput").value);
+        let position = document.getElementById("positionInput").value;
+
+        if (name && age && position) {
+            employees12.push({ name: name, Age: age, Position: position });
+            displayEmployees(); // refresh display
+            // Clear inputs
+            document.getElementById("nameInput").value = "";
+            document.getElementById("ageInput").value = "";
+            document.getElementById("positionInput").value = "";
+        } else {
+            alert("Please fill all fields");
+        }
+    });
+    // task 13
+     let employees13a = [
+        { name: "Hemasutha", Age: 25, Position: "Software Developer" },
+        { name: "Harini", Age: 20, Position: "Java Developer" }
+    ];
+
+    // Array 2
+    let employees13b = [
+        { name: "Geetha", Age: 29, Position: "UI/UX Developer" },
+        { name: "Anu", Age: 22, Position: "Frontend Developer" }
+    ];
+    let mergedEmployees = [...employees13a, ...employees13b];
+
+    let task13 = document.getElementById("task13");
+    mergedEmployees.forEach(function(emp) {
+        task13.innerHTML +=
+            "Name: " + emp.name + "<br>" +
+            "Age: " + emp.Age + "<br>" +
+            "Position: " + emp.Position + "<br><br>";
+    });
+    // task 14
+     let employees14 = [
+        { name: "Hemasutha", Age: 25, Position: "Software Developer" },
+        { name: "Harini", Age: 20, Position: "Java Developer" },
+        { name: "Geetha", Age: 29, Position: "UI/UX Developer" }
+    ];
+
+    // Deep clone the array
+    let clonedEmployees = JSON.parse(JSON.stringify(employees14));
+
+    // Modify the cloned array
+    clonedEmployees.push({ name: "Anu", Age: 22, Position: "Frontend Developer" });
+    clonedEmployees[0].Position = "Fullstack Developer";
+
+    // Display original array
+    let task14 = document.getElementById("task14");
+    task14.innerHTML += "<h3>Original Array:</h3>";
+    employees14.forEach(emp => {
+        task14.innerHTML +=
+            "Name: " + emp.name + "<br>" +
+            "Age: " + emp.Age + "<br>" +
+            "Position: " + emp.Position + "<br><br>";
+    });
+
+    // Display cloned array
+    task14.innerHTML += "<h3>Cloned Array (Modified):</h3>";
+    clonedEmployees.forEach(emp => {
+        task14.innerHTML +=
+            "Name: " + emp.name + "<br>" +
+            "Age: " + emp.Age + "<br>" +
+            "Position: " + emp.Position + "<br><br>";
+    });
+    // task 15
+    let inventory = [
+        { item: "Laptop", quantity: 10 },
+        { item: "Mobile", quantity: 25 },
+        { item: "Headphones", quantity: 15 },
+        { item: "Tablet", quantity: 8 }
+    ];
+
+    // Function to calculate total stock
+    function calculateTotalStock(items) {
+        let total = 0;
+        items.forEach(function(product) {
+            total += product.quantity;
+        });
+        return total;
+    }
+
+    // Display total stock
+    let totalStock = calculateTotalStock(inventory);
+    let task15 = document.getElementById("task15");
+    task15.innerHTML = "Total Stock in Inventory: " + totalStock;
+
+
+</script>
+
+</body>
+</html>
